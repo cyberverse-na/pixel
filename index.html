@@ -3,42 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Device Pixel Resolution</title>
+    <title>Device Resolution Checker</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             text-align: center;
             padding: 50px;
-            background-color: #f0f0f0;
+            background-color: #f9f9f9;
         }
         .box {
             background: white;
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             display: inline-block;
+            max-width: 90%;
         }
         h1 {
             color: #333;
         }
-        .resolution {
-            font-size: 24px;
-            color: #0078d7;
+        .info {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .highlight {
+            font-size: 22px;
             font-weight: bold;
+            color: #0078d7;
         }
     </style>
 </head>
 <body>
     <div class="box">
-        <h1>Your Device Pixel Resolution</h1>
-        <div class="resolution" id="resolution"></div>
+        <h1>📱 Device Resolution Checker</h1>
+        <div class="info">Viewport Resolution (Browser Area): <span class="highlight" id="viewportRes"></span></div>
+        <div class="info">Current Screen Resolution (CSS): <span class="highlight" id="cssRes"></span></div>
+        <div class="info">Actual Pixel Resolution: <span class="highlight" id="actualRes"></span></div>
+        <div class="info">Max Possible Resolution: <span class="highlight" id="maxRes"></span></div>
+        <div class="info">Device Pixel Ratio: <span class="highlight" id="dpr"></span></div>
     </div>
 
     <script>
         function updateResolution() {
-            const width = window.screen.width;
-            const height = window.screen.height;
-            document.getElementById("resolution").textContent = `${width} × ${height} pixels`;
+            // Viewport resolution (browser window size)
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            // Screen resolution in CSS pixels
+            const cssWidth = screen.width;
+            const cssHeight = screen.height;
+
+            // Device Pixel Ratio
+            const dpr = window.devicePixelRatio || 1;
+
+            // Actual resolution in physical pixels
+            const actualWidth = Math.round(cssWidth * dpr);
+            const actualHeight = Math.round(cssHeight * dpr);
+
+            // Max possible resolution (usually same as actual resolution)
+            const maxWidth = Math.round(screen.width * dpr);
+            const maxHeight = Math.round(screen.height * dpr);
+
+            document.getElementById("viewportRes").textContent = `${viewportWidth} × ${viewportHeight} px`;
+            document.getElementById("cssRes").textContent = `${cssWidth} × ${cssHeight} px`;
+            document.getElementById("actualRes").textContent = `${actualWidth} × ${actualHeight} px`;
+            document.getElementById("maxRes").textContent = `${maxWidth} × ${maxHeight} px`;
+            document.getElementById("dpr").textContent = dpr;
         }
 
         updateResolution();
